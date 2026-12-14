@@ -2,7 +2,7 @@
 // THE FACILITY 61 -- ULTIMATE 14 INMATE SIMULATION
 // ============================================================================
 //
-// 14 Inmates: 7 Human, 5 Corrupted, 2 Random
+// 14 Inmates: 7 Human, 4 Corrupted, 3 Random
 // Daily Energy: 8 points (Each finished interview/introduction consumes 2 energy)
 // Rule: Max 1 interview per character per day.
 //
@@ -273,11 +273,11 @@ const FACILITY_61_ROSTER = [
     {
         id: "evie-hill",
         name: "Evie Hill",
-        secretIdentity: "Corrupted",
+        secretIdentity: "Random",
         gender: "Kız",
         role: "Garson",
         image: "characters/evie-hill.png?v=3",
-        reading: 86,
+        reading: null,
         voiceTestReaction: "Grip salgınını yeni yeni atlatıyorum. Sesimin kusuruna bakma.",
         dialogues: [
             "Birileri odama girip eşyalarımı karıştırıyor. Onu yakalarsam fena yapacağım.",
@@ -445,10 +445,10 @@ const FACILITY_61_ROSTER = [
 // Daily Interview Unlock Schedule
 const DAILY_INTERVIEW_SCHEDULE = {
     1: ["bob", "ted-karinsky", "m-cole-morgan", "alicia-winston"],
-    2: ["evie-hill", "dakota-ahmadii"],
+    2: ["dakota-ahmadii", "paul-h-simmons"],
     3: ["hasan-kahveci", "katarina-jovanovic"],
     4: ["milena-marvic", "shane-smith"],
-    5: ["paul-h-simmons", "sergio-galvez"],
+    5: ["evie-hill", "sergio-galvez"],
     6: ["father-gregory", "nina-grace"],
     7: []
 };
@@ -492,7 +492,7 @@ function generateManifest() {
 
             if (p.id === "alicia-winston") {
                 p.reading = isCorrupted ? (Math.floor(Math.random() * 15) + 65) : (Math.floor(Math.random() * 15) + 25);
-            } else if (p.id === "dakota-ahmadii") {
+            } else if (p.id === "evie-hill" || p.id === "dakota-ahmadii") {
                 p.reading = isCorrupted ? (Math.floor(Math.random() * 15) + 72) : (Math.floor(Math.random() * 15) + 18);
             } else {
                 p.reading = isCorrupted ? drawRandomAnomalyReading() : drawRandomHumanReading();
